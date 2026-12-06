@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Make it exit immediately if a command exits with a non-zero status; or return value is not 0 or an undefined variable is used
-set -euo pipefail -o nounset
+set -Eeuo pipefail
+# Available on Bash 4.4+ (So no Mac!) -> Try to set, if not possible skip.
+shopt -s inherit_errexit 2>/dev/null || true
 
 exit 0
